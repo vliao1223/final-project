@@ -6,11 +6,13 @@
 <div class="cat"></div>
 <p class="zzz">Z</p>
 <div class="sky"></div>
+<div class="fireplace"></div>
+<a href="index.html">
+  <div class="door"></div>
+</a>
 <div class="person"></div>
 <h1 class="speech"></h1>
-<button class="light-switch"></button>
 <div class="speech-bubble"></div>
-<div class="fireplace"></div>
 
 
 <script>
@@ -42,9 +44,6 @@
   }
 
 
-
-
-
   let state = {
     index: 0,
     light: 0,
@@ -63,29 +62,16 @@
       .css('animation', 'shake 0.2s ease-in-out 5')
     await nn.sleep(1000)
     nn.get('.person').css('animation', 'none')
-    if (state.index === 3) {
-      await nn.sleep(500)
-      nn.get('div.speech-bubble').css('opacity', '0')
-      nn.get('h1.speech').content('')
-      nn.get('.person').css('animation', 'disappear 1s ease-in-out')
-      await nn.sleep(3000)
-      nn.get('.person').css('opacity', '0')
-    }
+    // if (state.index === 3) {
+    //   await nn.sleep(500)
+    //   nn.get('div.speech-bubble').css('opacity', '0')
+    //   nn.get('h1.speech').content('')
+    //   nn.get('.person').css('animation', 'disappear 1s ease-in-out')
+    //   await nn.sleep(1000)
+    //   nn.get('.person').css('opacity', '0')
+    // }
   }
 
-  let background
-
-  function light () {
-    state.light += 1
-    if (state.light % 2 === 0) {
-      background = "linear-gradient(180deg,rgba(242, 233, 228, 1) 80%, rgba(201, 173, 167, 1) 80%)"
-    } else {
-      background = "black"
-    }
-    nn.get('body').css('background', background)
-  }
-
-  nn.get('button.light-switch').on('click', light)
   nn.on('keydown', talk)
   nn.on('load', () => rain(50))
 </script>

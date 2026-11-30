@@ -3,11 +3,15 @@
   box-sizing: border-box;
 }
 
+html, body {
+  overflow-y: hidden;
+}
+
 .fireplace {
     width: 62vmin;
     height: 62vmin;
     position: absolute;
-    left: 900px;
+    left: 1000px;
     bottom: 100px;
     background:
       
@@ -162,13 +166,13 @@
 
 @keyframes zzz {
   0% {
-    transform: translateY(5vh);
-    font-size: 5vmin;
+    transform: translateY(50px);
+    font-size: 4vmin;
     opacity: 0.8;
   }
 
   100% {
-    transform: translate(0vh);
+    transform: translate(0);
     font-size: 1vmin;
     opacity: 0;
   }
@@ -176,22 +180,25 @@
 
 body {
   display: flex;
+  position: relative;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
-  width: 150vw;
+  height: 100vh;
+  width: 2000px;
   margin: 0;
   background: linear-gradient(180deg, rgba(242, 233, 228, 1) 80vmin, rgba(201, 173, 167, 1) 20vmin);
 }
 
+
 div.window {
   position: absolute;
+  right: 200px;
   width: 30vmin;
   height: 35vmin;
   background:
-    radial-gradient(ellipse 100% 100% at top right, rgba(34, 34, 59, 0.8) 50%, transparent 50%) 3vmin 1vmin / 25vmin 40vmin no-repeat,
+    radial-gradient(ellipse 100% 100% at top right, #2a9d8fD0 50%, transparent 50%) 3vmin 1vmin / 25vmin 40vmin no-repeat,
     linear-gradient(black) 14.75vmin 3vmin / 0.5vmin 30vmin no-repeat,
-    radial-gradient(ellipse 60% 100% at bottom right, rgba(34, 34, 59, 0.8) 50%, transparent 50%) 13vmin 0vmin / 15vmin 40vmin no-repeat,
+    radial-gradient(ellipse 60% 100% at bottom right, #2a9d8fD0 50%, transparent 50%) 13vmin 0vmin / 15vmin 40vmin no-repeat,
     linear-gradient(black) 14.75vmin 3vmin / 0.5vmin 30vmin no-repeat,
 
 
@@ -210,6 +217,7 @@ div.window {
 div.cat {
   position: absolute;
   top: 55vmin;
+  right: 240px;
   width: 20vmin;
   height: 20vmin;
   background:
@@ -249,7 +257,8 @@ div.cat::after {
 .sky {
   width: 24vmin;
   height: 28vmin;
-  position: relative;
+  right: 222.5px;
+  position: absolute;
   z-index: -1;
   overflow: hidden;
   background: linear-gradient(180deg, rgba(6, 0, 89, 1) 0%, rgba(18, 18, 92, 1) 50%, rgba(1, 73, 117, 1) 100%);
@@ -263,29 +272,65 @@ div.cat::after {
   --brick: #800f2f;
   --dark-brick: #6a040f;
   --wood: #96705b;
+  --dark-wood: #7f5539;
   --stone: #adb5bd;
   --candle: #fed9b7;
   --dark: #212529;
   --fire-red: #d62828;
   --fire-orange: #f77f00;
   --fire-yellow: #fcbf49;
+  --pink: #ff4d6d;
+  --dark-pink: #a4133c;
 }
+
+.door {
+    position: absolute;
+    width: 40vmin;
+    height: 70vmin;
+    left: 300px;
+    bottom: 150px;
+
+    background:
+      radial-gradient(ellipse 100% 100%, yellow 50%, transparent 50%) 7vmin 40vmin / 5vmin 5vmin no-repeat,
+      
+      linear-gradient(black) 9vmin 6.5vmin / 0.5vmin 70vmin no-repeat,
+      linear-gradient(black) 16vmin 3vmin / 0.5vmin 70vmin no-repeat,
+      linear-gradient(black) 24vmin 3vmin / 0.5vmin 70vmin no-repeat,
+      linear-gradient(black) 31vmin 6.5vmin / 0.5vmin 70vmin no-repeat,
+      
+      radial-gradient(ellipse 100% 100% at bottom, var(--wood) 50%, transparent 50%) 2.5vmin -15vmin / 35vmin 35vmin no-repeat,
+      linear-gradient(var(--wood)) 2.5vmin 20vmin / 35vmin 50vmin no-repeat,
+      radial-gradient(ellipse 100% 100% at bottom, var(--dark-wood) 50%, transparent 50%) 0 -20vmin / 40vmin 40vmin no-repeat,
+      linear-gradient(var(--dark-wood)) 0 20vmin / 40vmin 50vmin no-repeat;
+  }
 
 div.person {
   position: absolute;
   top: 40vmin;
   left: 10vmin;
-  width: 20vmin;
+  width: 40vmin;
   height: 50vmin;
   animation: appear 1s ease-in-out 0s;
-  background: linear-gradient(180deg, rgba(240, 194, 170, 1) 30%, var(--midnight-black) 30%);
+  background: 
+    radial-gradient(ellipse 100% 100% at top right, var(--pink) 50%, transparent 50%) 11vmin 4vmin / 20vmin 10vmin no-repeat,
+    radial-gradient(ellipse 100% 100% at top left, var(--pink) 50%, transparent 50%) 9vmin 4vmin / 20vmin 10vmin no-repeat,
+    
+    linear-gradient(180deg, rgba(240, 194, 170, 1) 30%, var(--midnight-black) 30%) 10vmin 0 / 20vmin 50vmin no-repeat,
+    
+    radial-gradient(ellipse 100% 100% at top, var(--dark-pink) 50%, transparent 50%) 8.3vmin 30vmin / 23.5vmin 15vmin no-repeat,
+    linear-gradient(95deg, transparent 50%, var(--dark-pink) 50%) -5.5vmin 0 / 30vmin 30vmin no-repeat,
+    linear-gradient(85deg, var(--dark-pink) 50%, transparent 50%) 15.6vmin 0 / 30vmin 30vmin no-repeat,
+    
+    radial-gradient(ellipse 100% 100% at top, var(--pink) 50%, transparent 50%) 4.4vmin 30vmin / 31.2vmin 10vmin no-repeat,
+    linear-gradient(100deg, transparent 50%, var(--pink) 50%) -8vmin 0 / 30vmin 30vmin no-repeat,
+    linear-gradient(80deg, var(--pink) 50%, transparent 50%) 18vmin 0 / 30vmin 30vmin no-repeat;
 }
 
-div.person::before {
+div.person::after {
   content: '';
   width: 34vmin;
   height: 30vmin;
-  left: -7vmin;
+  left: 3vmin;
   top: -20vmin;
   position: absolute;
   background:
@@ -307,7 +352,7 @@ h1.speech {
   font-size: 1.5rem;
   font-weight: 300;
   position: absolute;
-  left: 32vmin;
+  left: 50vmin;
   top: 37vh;
 }
 
@@ -315,21 +360,14 @@ p.zzz {
   color: white;
   animation: zzz 3s ease-in-out 0s infinite;
   position: absolute;
-}
-
-button.light-switch {
-  position: absolute;
-  top: 50vmin;
-  left: 50vmin;
-  width: 3vmin;
-  height: 5vmin;
+  right: 270px;
 }
 
 div.speech-bubble {
   position: absolute;
-  width: 10vmin;
+  width: 20vmin;
   height: 10vmin;
-  left: 35vmin;
+  left: 45vmin;
   opacity: 0;
-  background: radial-gradient(circle at top left, transparent 49%, black 49%, black 51%, transparent 51%);
+  background: radial-gradient(ellipse 100% 100% at top left, transparent 49%, black 49%, black 51%, transparent 51%);
 }
