@@ -10,39 +10,47 @@
 <h1 class="speech"></h1>
 <button class="light-switch"></button>
 <div class="speech-bubble"></div>
+<div class="fireplace"></div>
 
 
 <script>
-  function rain () {
-    let x = nn.randomFloat(0, 100)
-    nn.create('div')
-      .css({
-        width: '0.1vmin',
-        height: '1vmin',
-        background: 'white',
-        animation: 'slide-in 0.8s ease-in-out 0s infinite',
-        'animation-fill-mode': 'backwards',
-      })
-      .position(x, 0)
-      .addTo('.sky')
+  function rain (count = 20) {
+    for (let i = 0; i < count; i++) {
+      let x = nn.randomFloat(0, 100)
+      let delay = nn.randomFloat(0, 2)
+      let duration = nn.randomFloat(0.6, 1)
+
+      nn.create('div')
+        .css({
+          position: 'absolute',
+          left: x + '%',
+          top: '0',
+          width: '0.1vmin',
+          height: '1vmin',
+          background: '#005f73',
+          animation: `slide-in ${duration}s linear ${delay}s infinite`,
+          'animation-fill-mode': 'backwards'
+        })
+        .addTo('.sky')
+    }
   }
-  
+
   const script = {
     1: "Hello there, traveler!",
     2: "Welcome to my little corner of the web.",
     3: "I've got to head out now. Take your time and look around.",
   }
-  
-  
-  
-  
+
+
+
+
 
   let state = {
     index: 0,
     light: 0,
   }
-  
-  
+
+
   async function talk () {
     state.index += 1
     if (state.index > 3) {
@@ -64,9 +72,9 @@
       nn.get('.person').css('opacity', '0')
     }
   }
-  
+
   let background
-  
+
   function light () {
     state.light += 1
     if (state.light % 2 === 0) {
@@ -79,7 +87,5 @@
 
   nn.get('button.light-switch').on('click', light)
   nn.on('keydown', talk)
-  nn.on('load', rain)
+  nn.on('load', () => rain(50))
 </script>
-  
-
