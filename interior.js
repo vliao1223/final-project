@@ -63,11 +63,11 @@ async function meow () {
   meowing = false
 }
 
+const fireplace_bgm = new Audio("fireplace.mp3")
+fireplace_bgm.play()
+
 nn.get('.cat')
   .on('click', meow)
 
 nn.on('keydown', talk)
 nn.on('load', () => rain(50))
-
-const fireplace_bgm = new Audio("fireplace.mp3")
-fireplace_bgm.play()
