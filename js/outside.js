@@ -1,6 +1,5 @@
 const bgm = new Audio("sound/whimsical.mp3")
 
-let started = false
 function playBGM () {
   if (started) {
     return
@@ -8,7 +7,6 @@ function playBGM () {
   bgm.loop = true
   bgm.volume = 0
   bgm.play()
-  started = true
 }
 
 function changeVolume () {
