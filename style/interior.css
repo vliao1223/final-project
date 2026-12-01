@@ -1,7 +1,10 @@
 
 
-html {
+html, body {
   overflow-y: hidden;
+}
+
+html {
   overscroll-behavior: none;
 }
 
@@ -261,7 +264,7 @@ div.cat::after {
     bottom: 20vmin;
 
     background:
-      radial-gradient(ellipse 100% 100%, yellow 50%, transparent 50%) 7vmin 40vmin / 5vmin 5vmin no-repeat,
+      radial-gradient(ellipse 100% 100%, gold 50%, transparent 50%) 7vmin 40vmin / 5vmin 5vmin no-repeat,
       
       linear-gradient(black) 9vmin 6.5vmin / 0.5vmin 70vmin no-repeat,
       linear-gradient(black) 16vmin 3vmin / 0.5vmin 70vmin no-repeat,
@@ -318,12 +321,10 @@ div.person::after {
     radial-gradient(ellipse 100% 50%, var(--midnight-black) 50%, transparent 50%) 0 15vmin / 34vmin 14vmin no-repeat;
 }
 
-h1.speech {
-  font-size: 1.5rem;
-  font-weight: 300;
+p.speech {
   position: absolute;
   left: 50vmin;
-  bottom: 10vmin;
+  bottom: 6vmin;
 }
 
 p.zzz {

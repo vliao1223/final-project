@@ -3,6 +3,15 @@
 }
 
 :root {
+  --aged-parchment: #D6C9AD;
+  --walnut: #49372A;
+  --dark-espresso: #30251E;
+  --deep-charcoal: #343633;
+  --stone-gray: #62645C;
+  --light: #F9EA9A;
+  --glass: #82a6b1;
+  --wine: #a98467;
+  --brass: #8b6f47;
   --midnight-black: #242424;
   --burgundy: #70212B;
   --oxblood: #4A111B;
@@ -19,4 +28,22 @@
   --fire-yellow: #fcbf49;
   --pink: #ff4d6d;
   --dark-pink: #a4133c;
+}
+
+p {
+  font-family: "Agrave Pro", "Shantell Sans", "Fuzzy Bubbles", sans-serif;
+  font-weight: 100;
+  font-size: 2rem;
+}
+
+h2 {
+  font-family: "Stalemate", sans-serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 1.8rem + 3vmin, 2.5rem);
+}
+
+h1 {
+  font-family: "IM Fell DW Pica SC", sans-serif;
+  font-weight: 600;
+  font-size: 15vmin;
 }

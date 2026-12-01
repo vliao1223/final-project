@@ -1,3 +1,10 @@
+const bgm = new Audio("sound/fireplace.mp3")
+function playBGM () {
+  bgm.loop = true
+  bgm.play()
+} 
+nn.on('load', playBGM)
+
 function rain (count = 50) {
   for (let i = 0; i < count; i+=1) {
     let x = nn.randomFloat(0, 100)
@@ -20,9 +27,9 @@ function rain (count = 50) {
 }
 
 const script = {
-  1: "Hello there, traveler!",
-  2: "Welcome to my little corner of the web.",
-  3: "I've got to head out now. Take your time and look around.",
+  1: "Well, well! What have we here? A traveler at my doorstep!",
+  2: "Welcome, dear friend. It's not often I get visitors out here in the woods.",
+  3: "Feel free to wander and make yourself at home."
 }
 
 
@@ -37,7 +44,7 @@ async function talk () {
   if (state.index > 3) {
     return
   }
-  nn.get('h1.speech')
+  nn.get('p.speech')
     .content(script[state.index])
   nn.get('.person')
     .css('animation', 'shake 0.2s ease-in-out 5')
@@ -46,6 +53,7 @@ async function talk () {
 }
 
 const meow_sfx = new Audio("sound/meow.mp3")
+meow_sfx.volume = 0.5
 let meowing = false
 async function meow () {
   if (meowing) {
@@ -65,17 +73,6 @@ async function meow () {
   meowing = false
 }
 
-nn.get('.cat')
-  .on('click', meow)
-
+nn.get('.cat').on('click', meow)
 nn.on('keydown', talk)
 nn.on('load', () => rain())
-
-const bgm = new Audio("sound/fireplace.mp3")
-
-function playBGM () {
-  bgm.loop = true
-  bgm.play()
-}
-
-nn.on('load', playBGM)
