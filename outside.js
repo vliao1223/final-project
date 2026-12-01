@@ -18,4 +18,6 @@ function changeVolume () {
 
 nn.on('load', playBGM)
 nn.on('keydown', playBGM)
+nn.on('click', playBGM)
+nn.on('mousemove', playBGM)
 nn.on('scroll', changeVolume)
