@@ -6,7 +6,6 @@ function playBGM () {
     return
   }
   bgm.loop = true
-  bgm.volume = 0
   bgm.play()
 }
 
