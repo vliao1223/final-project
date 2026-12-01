@@ -1,0 +1,22 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --midnight-black: #242424;
+  --burgundy: #70212B;
+  --oxblood: #4A111B;
+  --light-brick: #c9184a;
+  --brick: #800f2f;
+  --dark-brick: #6a040f;
+  --wood: #96705b;
+  --dark-wood: #7f5539;
+  --stone: #adb5bd;
+  --candle: #fed9b7;
+  --dark: #212529;
+  --fire-red: #d62828;
+  --fire-orange: #f77f00;
+  --fire-yellow: #fcbf49;
+  --pink: #ff4d6d;
+  --dark-pink: #a4133c;
+}

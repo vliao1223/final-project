@@ -1,10 +1,8 @@
 
-* {
-  box-sizing: border-box;
-}
 
-html, body {
+html {
   overflow-y: hidden;
+  overscroll-behavior: none;
 }
 
 .fireplace {
@@ -12,7 +10,7 @@ html, body {
     height: 62vmin;
     position: absolute;
     left: 1000px;
-    bottom: 100px;
+    bottom: 13vmin;
     background:
       
       /* books */
@@ -164,19 +162,6 @@ html, body {
   }
 }
 
-@keyframes zzz {
-  0% {
-    transform: translateY(50px);
-    font-size: 4vmin;
-    opacity: 0.8;
-  }
-
-  100% {
-    transform: translate(0);
-    font-size: 1vmin;
-    opacity: 0;
-  }
-}
 
 body {
   display: flex;
@@ -184,17 +169,18 @@ body {
   justify-content: center;
   align-items: center;
   height: 100vh;
-  width: 2000px;
+  min-width: 2000px;
   margin: 0;
   background: 
-    linear-gradient(var(--dark-wood)) 800px 0 / 2% 80% no-repeat,
-    linear-gradient(180deg, rgba(242, 233, 228, 1) 80%, rgba(201, 173, 167, 1) 20%);
+    linear-gradient(var(--dark-wood)) 800px 0 / 3vmin 80vh no-repeat,
+    linear-gradient(to bottom, rgba(242, 233, 228, 1) 80vh, rgba(201, 173, 167, 1) 80vh);
 }
 
 
 div.window {
   position: absolute;
-  right: 200px;
+  right: 20vmin;
+  top: 30vmin;
   width: 30vmin;
   height: 35vmin;
   background:
@@ -218,8 +204,8 @@ div.window {
 
 div.cat {
   position: absolute;
-  top: 55vmin;
-  right: 240px;
+  top: 52.5vmin;
+  right: 25vmin;
   width: 20vmin;
   height: 20vmin;
   background:
@@ -259,30 +245,12 @@ div.cat::after {
 .sky {
   width: 24vmin;
   height: 28vmin;
-  right: 222.5px;
+  top: 34vmin;
+  right: 23vmin;
   position: absolute;
   z-index: -1;
   overflow: hidden;
   background: linear-gradient(180deg, rgba(6, 0, 89, 1) 0%, rgba(18, 18, 92, 1) 50%, rgba(1, 73, 117, 1) 100%);
-}
-
-:root {
-  --midnight-black: #242424;
-  --burgundy: #70212B;
-  --oxblood: #4A111B;
-  --light-brick: #c9184a;
-  --brick: #800f2f;
-  --dark-brick: #6a040f;
-  --wood: #96705b;
-  --dark-wood: #7f5539;
-  --stone: #adb5bd;
-  --candle: #fed9b7;
-  --dark: #212529;
-  --fire-red: #d62828;
-  --fire-orange: #f77f00;
-  --fire-yellow: #fcbf49;
-  --pink: #ff4d6d;
-  --dark-pink: #a4133c;
 }
 
 .door {
@@ -290,7 +258,7 @@ div.cat::after {
     width: 40vmin;
     height: 70vmin;
     left: 300px;
-    bottom: 150px;
+    bottom: 20vmin;
 
     background:
       radial-gradient(ellipse 100% 100%, yellow 50%, transparent 50%) 7vmin 40vmin / 5vmin 5vmin no-repeat,
@@ -308,10 +276,10 @@ div.cat::after {
 
 div.person {
   position: absolute;
-  top: 40vmin;
   left: 10vmin;
   width: 40vmin;
   height: 50vmin;
+  bottom: 10vmin;
   animation: appear 1s ease-in-out 0s;
   background: 
     radial-gradient(ellipse 100% 100% at top right, var(--pink) 50%, transparent 50%) 11vmin 4vmin / 20vmin 10vmin no-repeat,
@@ -355,21 +323,28 @@ h1.speech {
   font-weight: 300;
   position: absolute;
   left: 50vmin;
-  top: 37vh;
+  bottom: 10vmin;
 }
 
 p.zzz {
   color: white;
-  animation: zzz 3s ease-in-out 0s infinite;
+  font-size: 4vmin;
+  margin: 0;
   position: absolute;
-  right: 270px;
+  right: 29vmin;
+  bottom: 42vmin;
+  transform-origin: bottom center;
+  animation: zzz 3s ease-in-out 0s infinite;
 }
 
-div.speech-bubble {
-  position: absolute;
-  width: 20vmin;
-  height: 10vmin;
-  left: 45vmin;
-  opacity: 0;
-  background: radial-gradient(ellipse 100% 100% at top left, transparent 49%, black 49%, black 51%, transparent 51%);
+@keyframes zzz {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-8vmin) scale(0.25);
+    opacity: 0;
+  }
 }
+
