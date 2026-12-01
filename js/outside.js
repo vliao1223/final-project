@@ -8,6 +8,7 @@ function playBGM () {
   bgm.loop = true
   bgm.volume = 0
   bgm.play()
+  started = true
 }
 
 function changeVolume () {
@@ -16,5 +17,6 @@ function changeVolume () {
 }
 
 nn.on('load', playBGM)
+nn.on('keydown', playBGM)
 nn.on('load', changeVolume)
 nn.on('scroll', changeVolume)
